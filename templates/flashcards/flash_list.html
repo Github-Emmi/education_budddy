@@ -1,0 +1,29 @@
+
+
+{% block main_content %}
+<main class="container">
+  <section id="flashcards" aria-labelledby="flashcards-title">
+    <h2 id="flashcards-title">Interactive Flashcards</h2>
+    <div class="card">
+      <div class="flashcard-container">
+        <div class="flashcard" id="currentFlashcard" onclick="flipCard(this)">
+          <div class="flashcard-face flashcard-front">
+            <h3>Question:</h3>
+            <p id="flashcard-question">Click "Generate Flashcards" to start learning!</p>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <h3>Answer:</h3>
+            <p id="flashcard-answer">Generate flashcards to see answers</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard-actions">
+        <input type="text" id="flashcard-topic" class="form-input" placeholder="Enter topic for flashcards" />
+        <button class="btn btn-primary" type="button" onclick="generateFlashcards()">Generate Flashcards</button>
+        <button class="btn btn-secondary" type="button" onclick="nextFlashcard()">Next Card</button>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

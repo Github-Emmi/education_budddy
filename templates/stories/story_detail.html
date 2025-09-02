@@ -1,0 +1,47 @@
+
+
+{% block main_content %}
+<main class="container">
+  <section id="story-detail" aria-labelledby="story-title">
+    <h2 id="story-title">{{ story.title }}</h2>
+    <p id="story-content">{{ story.content }}</p>
+
+    <div class="story-actions" style="margin-top: 1.5rem;">
+      <button id="analyzeBtn" class="btn btn-primary">Analyze Sentiment</button>
+      <div id="sentiment-result" style="margin-top: 1rem;"></div>
+    </div>
+  </section>
+</main>
+
+{% block custom_js %} 
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const storyId = {{ story.id }};
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const sentimentResult = document.getElementById("sentiment-result");
+
+    analyzeBtn.addEventListener("click", async () => {
+      try {
+        sentimentResult.textContent = "⏳ Starting sentiment analysis...";
+
+        // Trigger Celery task
+        const taskId = await triggerAnalyze(storyId);
+
+        // Poll until sentiment is ready
+        const analyzedStory = await pollForStorySentiment(storyId);
+
+        sentimentResult.innerHTML =
+          `✅ Sentiment: <strong>${analyzedStory.sentiment_label}</strong> (score: ${analyzedStory.sentiment_score})`;
+
+      } catch (error) {
+        console.error("Error analyzing story:", error);
+        sentimentResult.textContent = "❌ Analysis failed. Please try again.";
+      }
+    });
+  });
+</script>
+{% endblock custom_js%}
+
+
+{% endblock main_content %}
+

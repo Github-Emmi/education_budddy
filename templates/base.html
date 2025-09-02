@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduSupport Nigeria - AI-Powered Learning Platform</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="keywords" content="{% block meta_keywords %}education onlinebank buddy{% endblock meta_keywords %}" />
+  <meta name="description" content="{% block meta_description %}AI-powered learner support platform addressing Nigerian education challenges through interactive learning, sentiment analysis, and intelligent Q&A systems.{% endblock meta_description %}" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+</head>
+<body>
+  <!-- Authentication Modal -->
+  <dialog class="auth-modal" id="authModal" aria-labelledby="auth-title">
+    <div class="auth-modal-content">
+      <form id="loginForm" aria-label="Login form">
+        <h2 id="auth-title" class="form-heading">Login</h2>
+
+        <div class="form-group">
+          <label for="loginUsername" class="form-label">Username</label>
+          <input type="text" id="loginUsername" name="username" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword" class="form-label">Password</label>
+          <input type="password" id="loginPassword" name="password" class="form-input" required />
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" onclick="login()">Login</button>
+          <button type="button" class="btn btn-secondary" onclick="showRegisterForm()">Register</button>
+          <button type="button" class="btn btn-secondary" onclick="closeAuthModal()">Cancel</button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" action="{% url 'auth-register' %}" method="post" class="hidden" aria-label="Registration form">
+        {% csrf_token %}
+        <h2 class="form-heading">Register</h2>
+
+        <div class="form-group">
+          <label for="registerUsername" class="form-label">Username</label>
+          <input type="text" id="registerUsername" name="username" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label for="registerEmail" class="form-label">Email</label>
+          <input type="email" id="registerEmail" name="email" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword" class="form-label">Password</label>
+          <input type="password" id="registerPassword" name="password" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword2" class="form-label">Confirm Password</label>
+          <input type="password" id="registerPassword2" name="password2" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label for="registerEducationLevel" class="form-label">Education Level</label>
+          <select id="registerEducationLevel" name="educationLevel" class="form-input" required>
+            <option value="">Select Level</option>
+            <option value="primary">Primary</option>
+            <option value="secondary">Secondary</option>
+            <option value="tertiary">Tertiary</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" >Register</button>
+          <button type="button" a href="{% url 'login_html' %}" class="btn btn-secondary" onclick="showLoginForm()">
+            Back to Login</button>
+          <button type="button" class="btn btn-secondary" onclick="closeAuthModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="/" class="logo">EduSupport Nigeria</a>
+
+        <ul class="nav-links">
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#stories">Stories</a></li>
+          <li><a href="#flashcards">Flashcards</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+          <li><a href="#tasks">Tasks</a></li>
+          <li><a href="#qa">Q&amp;A</a></li>
+        </ul>
+
+        <div class="auth-controls">
+          <div class="auth-buttons" id="authButtons">
+            <button class="btn btn-primary" onclick="showAuthModal()">Login</button>
+          </div>
+          <div class="user-info hidden" id="userInfo">
+            <span id="welcomeMessage"></span>
+            <button class="btn btn-secondary" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- Main Content -->
+  <main class="container">
+    {% block main_content %}
+      {% include 'auth/dashboard.html' %}
+      {% include 'stories/story_list.html' %}
+      {% include 'flashcards/flash_list.html' %}
+      {% include 'quizzes/quiz_list.html' %}
+      {% include 'tasks/tasks_list.html' %}
+      {% include 'qa/ask.html' %}
+    {% endblock main_content %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>&copy; 2024 EduSupport Nigeria. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="#privacy">Privacy Policy</a></li>
+        <li><a href="#terms">Terms of Service</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Global JS Helpers -->
+  <script>
+    window.apiRoot = "/api/";
+    window.getAccessToken = () => localStorage.getItem("access");
+    window.getRefreshToken = () => localStorage.getItem("refresh");
+    window.setTokens = (access, refresh) => {
+      localStorage.setItem("access", access);
+      localStorage.setItem("refresh", refresh);
+    };
+    window.clearTokens = () => {
+      localStorage.removeItem("access");
+      localStorage.removeItem("refresh");
+    };
+  </script>
+
+  <!-- Scripts -->
+  <script src="{% static 'js/auth.js' %}"></script>
+  <script src="{% static 'js/profile.js' %}"></script>
+  <script src="{% static 'js/stories.js' %}"></script>
+  <script src="{% static 'js/flashcards.js' %}"></script>
+  <script src="{% static 'js/quiz.js' %}"></script>
+  <script src="{% static 'js/tasks.js' %}"></script>
+  <script src="{% static 'js/common.js' %}"></script>
+  <script src="{% static 'js/qa.js' %}"></script>
+
+  
+
+</body>
+</html>

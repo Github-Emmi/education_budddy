@@ -1,0 +1,21 @@
+
+{% block main_content %}
+<main class="container">
+  <section id="quiz" aria-labelledby="quiz-title">
+    <h2 id="quiz-title">AI-Generated Quiz</h2>
+
+    <form class="quiz-container" onsubmit="handleQuizGenerate(event)" aria-label="Quiz generator form">
+      <div class="form-group">
+        <input type="text" id="quiz-topic" name="quizTopic" class="form-input" placeholder="Enter a topic for quiz generation" required />
+        <button type="submit" class="btn btn-primary">Generate Quiz</button>
+      </div>
+    </form>
+
+    <!-- Loading feedback -->
+    <div id="quiz-loading" class="hidden">⏳ Generating quiz, please wait...</div>
+
+    <!-- Quiz content -->
+    <div id="quiz-content"></div>
+  </section>
+</main>
+{% endblock %}

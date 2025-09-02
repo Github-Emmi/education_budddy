@@ -1,0 +1,29 @@
+
+
+{% block main_content %}
+<main class="container">
+  <section id="flashcard-detail" aria-labelledby="flashcard-title">
+    <h2 id="flashcard-title">{{ flashcard.question }}</h2>
+
+    <div class="flashcard" onclick="flipCard(this)">
+      <div class="flashcard-face flashcard-front">
+        <p><strong>Question:</strong> {{ flashcard.question }}</p>
+      </div>
+      <div class="flashcard-face flashcard-back">
+        <p><strong>Answer:</strong> {{ flashcard.answer }}</p>
+      </div>
+    </div>
+
+    <div class="flashcard-meta" style="margin-top: 1rem;">
+      <p><strong>Review Count:</strong> {{ flashcard.review_count }}</p>
+      <p><strong>Last Reviewed:</strong> {{ flashcard.last_reviewed|default:"Never" }}</p>
+    </div>
+
+    <div style="margin-top: 1.5rem;">
+      <button class="btn btn-primary" type="button" onclick="reviewFlashcard({{ flashcard.id }})">
+        Mark as Reviewed
+      </button>
+    </div>
+  </section>
+</main>
+{% endblock %}

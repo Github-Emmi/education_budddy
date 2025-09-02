@@ -1,0 +1,31 @@
+
+{% load static %}
+
+{% block main_content %}
+<section id="tasks" aria-labelledby="tasks-title">
+  <h2 id="tasks-title">Study Tasks</h2>
+
+  <form class="todo-container" aria-label="To-do tasks form" onsubmit="addTodo(); return false;">
+    <div class="todo-input-group">
+      <input type="text" id="todo-input" name="title" class="todo-input" placeholder="Add a new study task..." required />
+
+      <select id="todo-priority" name="priority" class="todo-input">
+        <option value="low">Low Priority</option>
+        <option value="medium" selected>Medium Priority</option>
+        <option value="high">High Priority</option>
+      </select>
+
+      <input type="date" id="todo-date" name="due_date" class="todo-input" />
+
+      <button type="submit" class="btn btn-primary">Add Task</button>
+    </div>
+  </form>
+
+  <ul class="todo-list" id="todo-list"></ul>
+</section>
+
+{% block custom_js %}
+<script src="{% static 'js/tasks.js' %}"></script>
+
+{% endblock %}
+{% endblock %}

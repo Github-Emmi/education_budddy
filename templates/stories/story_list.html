@@ -1,0 +1,21 @@
+
+
+{% block main_content %}
+<section id="stories" aria-labelledby="stories-title">
+  <h2 id="stories-title">Share Your Story</h2>
+  <form class="story-form" onsubmit="handleStorySubmit(event)" aria-label="Story submission form">
+      <label for="story-title" class="form-label">Title</label>
+      <input type="text" id="story-title" name="storyTitle" class="form-input" placeholder="Enter your story title" required />
+    </div>
+    <div class="form-group">
+      <label for="story-content" class="form-label">Your Story</label>
+      <textarea id="story-content" name="storyContent" class="form-textarea" placeholder="Share your educational journey, challenges, or success stories..." required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit &amp; Analyze Sentiment</button>
+    <div id="sentiment-result"></div>
+  </form>
+</section>
+{% endblock %}
+
+
+

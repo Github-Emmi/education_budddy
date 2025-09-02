@@ -1,0 +1,26 @@
+
+{% block main_content %}
+<main class="container">
+  <section id="quiz-result" aria-labelledby="quiz-result-title">
+    <h2 id="quiz-result-title">Quiz Results</h2>
+
+    <div id="quiz-score">
+      <p><strong>Score:</strong> {{ score }}/{{ total }}</p>
+      <p><strong>Percentage:</strong> {{ percentage }}%</p>
+    </div>
+
+    <div id="quiz-answers">
+      <h3>Review</h3>
+      <ul>
+        {% for q in questions %}
+          <li>
+            <p><strong>Q:</strong> {{ q.question }}</p>
+            <p><strong>Your Answer:</strong> {{ q.user_answer }}</p>
+            <p><strong>Correct Answer:</strong> {{ q.correct_answer }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+</main>
+{% endblock %}

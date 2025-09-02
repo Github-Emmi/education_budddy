@@ -1,0 +1,73 @@
+
+{% load static %}
+
+{% block main_content %}
+<main class="container">
+  <!-- Dashboard -->
+  <section id="dashboard" aria-labelledby="dashboard-title">
+    <div class="dashboard-grid">
+      <!-- Progress Card -->
+      <article class="card">
+        <header class="card-header">
+          <h3 id="dashboard-title" class="card-title">Study Progress</h3>
+          <span class="card-icon" role="img" aria-label="Progress chart">📊</span>
+        </header>
+
+        <div class="progress-bar" role="progressbar"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+        <p id="progressText">Login to track your learning progress!</p>
+      </article>
+
+      <!-- Quick Stats Card -->
+      <article class="card">
+        <header class="card-header">
+          <h3 class="card-title">Quick Stats</h3>
+          <span class="card-icon" role="img" aria-label="Stats graph">📈</span>
+        </header>
+
+        <dl class="stats-grid">
+          <div>
+            <dt id="flashcardCount">0</dt>
+            <dd>Flashcards Reviewed</dd>
+          </div>
+          <div>
+            <dt id="quizCount">0</dt>
+            <dd>Quizzes Completed</dd>
+          </div>
+          <div>
+            <dt id="taskCount">0</dt>
+            <dd>Tasks Done</dd>
+          </div>
+          <div>
+            <dt id="qaCount">0</dt>
+            <dd>Questions Asked</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+  </section>
+</main>
+
+{% block custom_js %} 
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const getInt = (id) => parseInt((document.getElementById(id)?.textContent || '0'), 10) || 0;
+    const total = ['flashcardCount','quizCount','taskCount','qaCount'].map(getInt)
+                   .reduce((a,b)=>a+b,0);
+    const progress = Math.max(0, Math.min(100, total)); // naive; your JS can replace this
+    const bar = document.querySelector('.progress-bar');
+    const fill = document.getElementById('progressFill');
+    if (bar && fill) {
+      fill.style.width = progress + '%';
+      bar.setAttribute('aria-valuenow', String(progress));
+      document.getElementById('progressText').textContent =
+        (progress > 0) ? `You're ${progress}% into your goals.` :
+                         'Login to track your learning progress!';
+    }
+  });
+</script>
+{% endblock custom_js %}
+
+{% endblock main_content %}

@@ -1,0 +1,40 @@
+
+
+{% block main_content %}
+<main class="container">
+  <section id="profile" aria-labelledby="profile-title">
+    <h2 id="profile-title">My Profile</h2>
+
+    <form id="profile-form" onsubmit="updateProfile(event)">
+      <div class="form-group">
+        <label for="profile-name">Name</label>
+        <input type="text" id="profile-name" name="username" class="form-input" required />
+      </div>
+
+      <div class="form-group">
+        <label for="profile-email">Email</label>
+        <input type="email" id="profile-email" name="email" class="form-input" required />
+      </div>
+
+      <div class="form-group">
+        <label for="profile-education">Education Level</label>
+        <select id="profile-education" name="education_level" class="form-input">
+          <option value="">-- Select --</option>
+          <option value="secondary">Secondary</option>
+          <option value="undergraduate">Undergraduate</option>
+          <option value="postgraduate">Postgraduate</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Update Profile</button>
+    </form>
+  </section>
+</main>
+
+{% block custom_js %}
+<script src="{% static 'js/profile.js' %}"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", loadProfile);
+</script>
+{% endblock custom_js %}
+{% endblock main_content %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block auth_forms %}
+<form action="{% url 'auth-register' %}" method="post" class="active" aria-label="Registration form">
+    {% csrf_token %}
+        <h2 class="form-heading">Register</h2>
+
+        <div class="form-group">
+          <label for="registerUsername" class="form-label">Username</label>
+          <input type="text" id="registerUsername" name="username" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label for="registerEmail" class="form-label">Email</label>
+          <input type="email" id="registerEmail" name="email" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword" class="form-label">Password</label>
+          <input type="password" id="registerPassword" name="password" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword2" class="form-label">Confirm Password</label>
+          <input type="password" id="registerPassword2" name="password2" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label for="registerEducationLevel" class="form-label">Education Level</label>
+          <select id="registerEducationLevel" name="educationLevel" class="form-input" required>
+            <option value="">Select Level</option>
+            <option value="primary">Primary</option>
+            <option value="secondary">Secondary</option>
+            <option value="tertiary">Tertiary</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" >Register</button>
+          <a href="{% url 'login_html' %}" class="btn btn-secondary">Back to Login</a>
+        </div>
+      </form>
+{% endblock auth_forms %}

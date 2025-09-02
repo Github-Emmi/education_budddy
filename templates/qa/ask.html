@@ -1,0 +1,22 @@
+
+{% block main_content %}
+<main class="container">
+  <section id="qa" aria-labelledby="qa-title">
+      <h2 id="qa-title">AI Q&amp;A Assistant</h2>
+      <div class="qa-container">
+        <div class="qa-messages" id="qa-messages">
+          <div class="qa-message ai">
+            <div class="qa-message-bubble">
+              Hello! I'm your AI learning assistant. Ask me any questions about Nigerian education, study topics, or general academic help. How can I assist you today?
+            </div>
+          </div>
+        </div>
+        <div class="qa-input-group">
+          <label for="qa-input" class="visually-hidden">Ask a question</label>
+          <input type="text" id="qa-input" class="form-input" placeholder="Ask a question..." />
+          <button type="button" class="btn btn-primary" onclick="askQuestion()">Send</button>
+        </div>
+      </div>
+    </section>
+</main>
+{% endblock %}
