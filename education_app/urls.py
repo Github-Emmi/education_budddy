@@ -29,7 +29,7 @@ router.register(r'tasks', TaskViewSet, basename='task')
 html_routes = [
     # Authentication
     path("auth/register/", AuthViewSet.as_view({"get": "register"}), name="register_html"),
-    path("auth/login/", AuthViewSet.as_view({"get": "login"}), name="login_html"),
+    path("auth/login/", AuthViewSet.as_view({"post": "login"}), name="login_html"),
     path("auth/logout/", AuthViewSet.as_view({"get": "logout"}), name="logout_html"),
     path("auth/profile/", AuthViewSet.as_view({"get": "profile"}), name="profile_html"),
     path("auth/profile/update/", AuthViewSet.as_view({"get": "update_profile"}), name="update_profile_html"),

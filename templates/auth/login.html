@@ -1,24 +1,23 @@
-{% extends 'base.html' %}
+
 
 {% block auth_forms %}
-<form action="{% url 'auth-login' %}" method="post" class="active" aria-label="Login form">
-        <h2 class="form-heading">Login</h2>
+<form action="/api/auth/login/" method="post" class="active" aria-label="Login form">
+    {% csrf_token %}
+    <h2 class="form-heading">Login</h2>
 
-        <div class="form-group">
-          <label for="loginUsername" class="form-label">Username</label>
-          <input type="text" id="loginUsername" name="username" class="form-input" required />
-        </div>
+    <div class="form-group">
+      <label for="loginUsername" class="form-label">Username</label>
+      <input type="text" id="loginUsername" name="username" class="form-input" required />
+    </div>
 
-        <div class="form-group">
-          <label for="loginPassword" class="form-label">Password</label>
-          <input type="password" id="loginPassword" name="password" class="form-input" required />
-        </div>
+    <div class="form-group">
+      <label for="loginPassword" class="form-label">Password</label>
+      <input type="password" id="loginPassword" name="password" class="form-input" required />
+    </div>
 
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary">Login</button>
-          <a href="{% url 'register_html' %}" class="btn btn-secondary" onclick="showRegisterForm()">Register</a>
-          <button type="button" class="btn btn-secondary" onclick="closeAuthModal()">Cancel</button>
-        </div>
-      </form>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Login</button>
+      <a href="{% url 'register_html' %}" class="btn btn-secondary">Register</a>
+    </div>
+</form>
 {% endblock auth_forms %}
-

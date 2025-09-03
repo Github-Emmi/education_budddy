@@ -17,7 +17,8 @@
   <!-- Authentication Modal -->
   <dialog class="auth-modal" id="authModal" aria-labelledby="auth-title">
     <div class="auth-modal-content">
-      <form id="loginForm" aria-label="Login form">
+      <form id="loginForm" action="{% url 'auth-login' %}" method="post" class="hidden" aria-label="Login form">
+        {% csrf_token %}
         <h2 id="auth-title" class="form-heading">Login</h2>
 
         <div class="form-group">
@@ -31,8 +32,8 @@
         </div>
 
         <div class="form-actions">
-          <button type="button" class="btn btn-primary" onclick="login()">Login</button>
-          <button type="button" class="btn btn-secondary" onclick="showRegisterForm()">Register</button>
+          <button type="submit" class="btn btn-primary">Login</button>
+          <button type="button" class="btn btn-secondary" a href="{% url 'register_html' %}" onclick="showRegisterForm()">Register</button>
           <button type="button" class="btn btn-secondary" onclick="closeAuthModal()">Cancel</button>
         </div>
       </form>
